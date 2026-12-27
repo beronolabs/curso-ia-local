@@ -2,7 +2,7 @@
 
 Guías y documentos de apoyo del curso, en el que construimos paso a paso un servidor de inteligencia artificial propio.
 
-## Unidad 1
+## Unidad 1 · Preparar el servidor
 
 | Lección | Guías |
 |---|---|
