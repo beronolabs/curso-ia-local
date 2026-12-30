@@ -8,7 +8,7 @@ Guías y documentos de apoyo del curso, en el que construimos paso a paso un ser
 |---|---|
 | **Lección 1** · Qué vamos a montar y qué necesitas | — |
 | **Lección 2** · Instalar Ubuntu Server | [Secure Boot y BitLocker: comprobaciones previas](unidad-1/leccion-2-secure-boot-bitlocker.md) |
-| **Lección 3, parte 1** · Red, SSH, firewall y Tailscale | Resolución de problemas (en preparación) |
+| **Lección 3, parte 1** · Red, SSH, firewall y Tailscale | [Resolución de problemas: red, SSH y compatibilidad de hardware](unidad-1/leccion-3-parte-1-resolucion-de-problemas.md) |
 | **Lección 3, parte 2** · Configurar la GPU NVIDIA | Resolución de problemas (en preparación) |
 
 ## Antes de empezar
