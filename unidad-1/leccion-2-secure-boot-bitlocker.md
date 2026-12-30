@@ -8,7 +8,7 @@ En este tutorial desactivamos Secure Boot para simplificar la administración de
 
 **Si utilizas Windows con BitLocker o cifrado del dispositivo, realiza estas comprobaciones ANTES de desactivar Secure Boot.** El cambio podría provocar que Windows solicite una clave de recuperación.
 
-### 1. Comprueba el cifrado
+## 1. Comprueba el cifrado
 
 Abre PowerShell como administrador y ejecuta:
 
@@ -18,7 +18,7 @@ Comprueba el estado de protección y cifrado de la unidad donde está instalado 
 
 Si está cifrada, continúa con las siguientes precauciones.
 
-### 2. Localiza tu clave de recuperación
+## 2. Localiza tu clave de recuperación
 
 Si utilizas una cuenta personal de Microsoft, puedes consultar las claves de recuperación asociadas a tu cuenta:
 
@@ -32,7 +32,7 @@ También puede estar guardada en otro lugar o administrada por una organización
 
 Si no dispones de la clave, **no modifiques Secure Boot** hasta resolverlo.
 
-### 3. Suspende temporalmente BitLocker
+## 3. Suspende temporalmente BitLocker
 
 Si has confirmado que dispones de la clave, puedes suspender temporalmente la protección antes de modificar el firmware.
 
@@ -50,7 +50,7 @@ En ambos comandos, el `0` mantiene la protección suspendida hasta que la reacti
 
 La suspensión no descifra el disco, pero reduce temporalmente su protección. No dejes el equipo en ese estado más tiempo del necesario.
 
-### 4. Desactiva Secure Boot y comprueba Windows
+## 4. Desactiva Secure Boot y comprueba Windows
 
 Modifica Secure Boot desde la BIOS. Aprovecha para hacer ahora el resto de los ajustes de BIOS de la lección, porque otros cambios de firmware también pueden provocar que se solicite la clave.
 
@@ -62,7 +62,7 @@ Si Windows no arranca, vuelve a la BIOS y deja los ajustes como estaban antes de
 
 Si sigues sin poder arrancar Windows o no puedes verificar el estado de su cifrado, no continúes con la instalación de Ubuntu hasta resolverlo.
 
-### 5. Reactiva BitLocker
+## 5. Reactiva BitLocker
 
 Cuando Windows funcione correctamente, vuelve a abrir PowerShell como administrador y ejecuta:
 
@@ -82,7 +82,7 @@ Si BitLocker estaba configurado para utilizar Secure Boot como parte de sus comp
 
 No es necesario desactivar permanentemente el cifrado de Windows para instalar Ubuntu.
 
-### Otras precauciones
+## Otras precauciones
 
 Después de instalar Ubuntu, inicia Windows desde el menú de arranque UEFI, como se explica en el vídeo. Si lo inicias desde el gestor de arranque de Ubuntu, BitLocker podría solicitar la clave de recuperación.
 
@@ -90,7 +90,7 @@ Algunos juegos de Windows con sistema antitrampas exigen que Secure Boot esté a
 
 Si tu ordenador pertenece a una empresa o centro educativo, consulta con su administrador antes de modificar Secure Boot o BitLocker.
 
-### Documentación oficial
+## Documentación oficial
 
 Microsoft — BitLocker:
 
