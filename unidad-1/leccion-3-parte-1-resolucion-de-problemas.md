@@ -11,8 +11,8 @@ Consulta únicamente los apartados que necesites:
 | Necesitas una conexión temporal a Internet | [1.1. USB Tethering](#11-usb-tethering-conexión-de-emergencia) |
 | Quieres conectarte por Ethernet | [1.2. Configurar Ethernet](#12-configurar-ethernet) |
 | Quieres conectarte por Wi-Fi | [1.3. Configurar Wi-Fi](#13-configurar-wi-fi) |
-| SSH no está instalado, activo o habilitado | [2. SSH](#2-ssh) |
-| Ubuntu no reconoce un componente | [3. Compatibilidad de hardware y DKMS](#3-compatibilidad-de-hardware-y-dkms) |
+| Ubuntu no reconoce un componente | [2. Compatibilidad de hardware y DKMS](#2-compatibilidad-de-hardware-y-dkms) |
+| SSH no está instalado, activo o habilitado | [3. SSH](#3-ssh) |
 
 ## 1. Comprobar la red e identificar la IP
 
@@ -136,7 +136,7 @@ Conecta el cable Ethernet y ejecuta:
 ip a
 ```
 
-Busca tu interfaz Ethernet, por ejemplo `enp5s0`. Si no aparece, consulta el apartado 3.
+Busca tu interfaz Ethernet, por ejemplo `enp5s0`. Si no aparece, consulta el apartado 2.
 
 #### 1.2.2. Configurar Netplan
 
@@ -240,7 +240,7 @@ iw dev
 
 Busca el nombre que aparece después de `Interface`, por ejemplo `wlp3s0`. Utiliza el nombre de tu interfaz en los siguientes pasos.
 
-Si no aparece ninguna, consulta el apartado 3, Compatibilidad de hardware y DKMS.
+Si no aparece ninguna, consulta el apartado 2, Compatibilidad de hardware y DKMS.
 
 #### 1.3.3. Buscar redes disponibles
 
@@ -349,9 +349,69 @@ sudo netplan apply
 
 ---
 
-## 2. SSH
+## 2. Compatibilidad de hardware y DKMS
 
-### 2.1. Instalar y activar OpenSSH Server
+Linux incorpora soporte para una gran cantidad de dispositivos a través de su kernel, el núcleo del sistema operativo.
+
+Sin embargo, dependiendo del hardware y de la versión del kernel, algunos componentes pueden necesitar controladores adicionales para funcionar correctamente.
+
+### 2.1. Identificar el dispositivo y el kernel
+
+Para consultar la versión del kernel, ejecuta:
+
+```
+uname -r
+```
+
+Para identificar dispositivos PCI y PCIe, como tarjetas gráficas y adaptadores de red, ejecuta:
+
+```
+lspci -nnk
+```
+
+La línea `Kernel driver in use`, si aparece, indica qué controlador está utilizando el dispositivo.
+
+Para identificar dispositivos conectados mediante USB, ejecuta:
+
+```
+lsusb
+```
+
+En la salida de `lspci` o `lsusb`, busca el modelo de tu dispositivo y su identificador de fabricante y dispositivo, que tendrá un formato similar a `1234:5678`.
+
+### 2.2. Buscar una solución
+
+Con esta información, busca soluciones específicas para tu dispositivo, teniendo en cuenta la versión de Ubuntu y del kernel que estás utilizando.
+
+Dependiendo del hardware, puede ser necesario:
+
+- Instalar firmware adicional.
+
+- Instalar un controlador específico.
+
+- Utilizar una versión del kernel compatible.
+
+Prioriza los repositorios oficiales de Ubuntu, la documentación del fabricante y los proyectos originales que desarrollan los controladores. Si necesitas una conexión temporal a Internet para instalar un controlador, consulta el apartado 1.1.
+
+Si se trata de un adaptador de red, cuando Ubuntu lo reconozca configura la conexión con el apartado 1.2 (Ethernet) o 1.3 (Wi-Fi).
+
+### 2.3. Qué es DKMS
+
+Durante tu búsqueda es posible que encuentres controladores cuya instalación se realiza mediante DKMS (*Dynamic Kernel Module Support*).
+
+DKMS es una herramienta que permite compilar, instalar y mantener módulos externos del kernel. Un módulo es un componente que amplía las funciones del kernel, por ejemplo, para controlar un dispositivo.
+
+Su principal ventaja es que puede recompilar automáticamente estos módulos cuando se actualiza el kernel, siempre que sean compatibles con la nueva versión.
+
+DKMS no es un controlador universal. Necesitas disponer de un controlador compatible con tu dispositivo y seguir sus instrucciones de instalación.
+
+Con Secure Boot activado, el kernel puede rechazar módulos que no tengan una firma de confianza. Evitar estas dificultades al instalar controladores externos es uno de los motivos por los que desactivamos Secure Boot durante la preparación del servidor.
+
+---
+
+## 3. SSH
+
+### 3.1. Instalar y activar OpenSSH Server
 
 Si no seleccionaste `Install OpenSSH Server` durante la instalación de Ubuntu, puedes instalarlo ahora:
 
@@ -379,66 +439,6 @@ Vuelve a comprobar el estado del socket antes de continuar con la lección.
 
 ---
 
-## 3. Compatibilidad de hardware y DKMS
-
-Linux incorpora soporte para una gran cantidad de dispositivos a través de su kernel, el núcleo del sistema operativo.
-
-Sin embargo, dependiendo del hardware y de la versión del kernel, algunos componentes pueden necesitar controladores adicionales para funcionar correctamente.
-
-### 3.1. Identificar el dispositivo y el kernel
-
-Para consultar la versión del kernel, ejecuta:
-
-```
-uname -r
-```
-
-Para identificar dispositivos PCI y PCIe, como tarjetas gráficas y adaptadores de red, ejecuta:
-
-```
-lspci -nnk
-```
-
-La línea `Kernel driver in use`, si aparece, indica qué controlador está utilizando el dispositivo.
-
-Para identificar dispositivos conectados mediante USB, ejecuta:
-
-```
-lsusb
-```
-
-En la salida de `lspci` o `lsusb`, busca el modelo de tu dispositivo y su identificador de fabricante y dispositivo, que tendrá un formato similar a `1234:5678`.
-
-### 3.2. Buscar una solución
-
-Con esta información, busca soluciones específicas para tu dispositivo, teniendo en cuenta la versión de Ubuntu y del kernel que estás utilizando.
-
-Dependiendo del hardware, puede ser necesario:
-
-- Instalar firmware adicional.
-
-- Instalar un controlador específico.
-
-- Utilizar una versión del kernel compatible.
-
-Prioriza los repositorios oficiales de Ubuntu, la documentación del fabricante y los proyectos originales que desarrollan los controladores. Si necesitas una conexión temporal a Internet para instalar un controlador, consulta el apartado 1.1.
-
-Si se trata de un adaptador de red, cuando Ubuntu lo reconozca configura la conexión con el apartado 1.2 (Ethernet) o 1.3 (Wi-Fi).
-
-### 3.3. Qué es DKMS
-
-Durante tu búsqueda es posible que encuentres controladores cuya instalación se realiza mediante DKMS (*Dynamic Kernel Module Support*).
-
-DKMS es una herramienta que permite compilar, instalar y mantener módulos externos del kernel. Un módulo es un componente que amplía las funciones del kernel, por ejemplo, para controlar un dispositivo.
-
-Su principal ventaja es que puede recompilar automáticamente estos módulos cuando se actualiza el kernel, siempre que sean compatibles con la nueva versión.
-
-DKMS no es un controlador universal. Necesitas disponer de un controlador compatible con tu dispositivo y seguir sus instrucciones de instalación.
-
-Con Secure Boot activado, el kernel puede rechazar módulos que no tengan una firma de confianza. Evitar estas dificultades al instalar controladores externos es uno de los motivos por los que desactivamos Secure Boot durante la preparación del servidor.
-
----
-
 ## Documentación oficial
 
 ### Red y conectividad
@@ -455,12 +455,6 @@ Con Secure Boot activado, el kernel puede rechazar módulos que no tengan una fi
 
 - [Ubuntu 24.04 — Manual de networkctl](https://manpages.ubuntu.com/manpages/noble/man1/networkctl.1.html)
 
-### SSH
-
-- [Ubuntu Server — OpenSSH Server](https://ubuntu.com/server/docs/how-to/security/openssh-server/)
-
-- [Ubuntu 24.04 LTS — Notas de la versión (OpenSSH)](https://documentation.ubuntu.com/release-notes/24.04/#openssh)
-
 ### Compatibilidad de hardware y DKMS
 
 - [Ubuntu 24.04 — Manual de lspci](https://manpages.ubuntu.com/manpages/noble/man8/lspci.8.html)
@@ -470,3 +464,9 @@ Con Secure Boot activado, el kernel puede rechazar módulos que no tengan una fi
 - [Ubuntu 24.04 — Manual de DKMS](https://manpages.ubuntu.com/manpages/noble/man8/dkms.8.html)
 
 - [Linux — Firma de módulos del kernel](https://docs.kernel.org/admin-guide/module-signing.html)
+
+### SSH
+
+- [Ubuntu Server — OpenSSH Server](https://ubuntu.com/server/docs/how-to/security/openssh-server/)
+
+- [Ubuntu 24.04 LTS — Notas de la versión (OpenSSH)](https://documentation.ubuntu.com/release-notes/24.04/#openssh)
