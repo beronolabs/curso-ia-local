@@ -29,7 +29,7 @@ sudo apt install nvidia-compute-utils-595-server
 
 Adapta el nombre del paquete siguiendo el mismo criterio que utilizaste para instalar `nvidia-utils` durante la lección.
 
-Una vez instalado el paquete, o **si el servicio ya existe pero no está activo**, reinicia el servidor. Ubuntu inicia el daemon durante el arranque, al cargar el controlador:
+Una vez instalado el paquete, reinicia el servidor. Ubuntu inicia el daemon durante el arranque, al cargar el controlador:
 
 ```
 sudo reboot
@@ -41,7 +41,9 @@ Tras reconectarte, comprueba de nuevo su estado:
 systemctl is-active nvidia-persistenced
 ```
 
-Si `is-active` devuelve `active`, continúa con la lección. Si sigue sin arrancar, ejecuta `nvidia-smi`: si también muestra un error, el problema está en el controlador y no en el daemon. Si `nvidia-smi` funciona, consulta los registros del servicio para identificar el origen del problema y buscar una solución específica.
+Si `is-active` devuelve `active`, continúa con la lección.
+
+**Si el servicio existe, pero no está activo**, consulta sus registros para identificar el origen del problema y buscar una solución específica.
 
 Ejecuta:
 
