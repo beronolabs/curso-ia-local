@@ -102,4 +102,4 @@ Ubuntu — Secure Boot:
 
 Ubuntu — Instalación de Ubuntu Server:
 
-[https://ubuntu.com/server/docs/tutorial/basic-installation/](https://ubuntu.com/server/docs/tutorial/basic-installation/)
+[https://ubuntu.com/os/docs/latest/tutorial/install-ubuntu/install-ubuntu-server/](https://ubuntu.com/os/docs/latest/tutorial/install-ubuntu/install-ubuntu-server/)
