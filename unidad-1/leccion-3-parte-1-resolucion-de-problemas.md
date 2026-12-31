@@ -445,7 +445,7 @@ Vuelve a comprobar el estado del socket antes de continuar con la lección.
 
 - [Android — Compartir Internet mediante USB](https://support.google.com/android/answer/9059108?hl=es)
 
-- [Ubuntu Server — Configuración de red](https://ubuntu.com/server/docs/explanation/networking/configuring-networks/)
+- [Ubuntu Server — Configuración de red](https://ubuntu.com/os/docs/latest/explanation/networking/configuring-networks/)
 
 - [Netplan — Ejemplos de configuración](https://netplan.readthedocs.io/en/latest/examples/)
 
@@ -455,6 +455,8 @@ Vuelve a comprobar el estado del socket antes de continuar con la lección.
 
 - [Ubuntu 24.04 — Manual de networkctl](https://manpages.ubuntu.com/manpages/noble/man1/networkctl.1.html)
 
+- [systemd — Consulta de registros (journalctl)](https://www.freedesktop.org/software/systemd/man/latest/journalctl.html)
+
 ### Compatibilidad de hardware y DKMS
 
 - [Ubuntu 24.04 — Manual de lspci](https://manpages.ubuntu.com/manpages/noble/man8/lspci.8.html)
@@ -463,10 +465,12 @@ Vuelve a comprobar el estado del socket antes de continuar con la lección.
 
 - [Ubuntu 24.04 — Manual de DKMS](https://manpages.ubuntu.com/manpages/noble/man8/dkms.8.html)
 
-- [Linux — Firma de módulos del kernel](https://docs.kernel.org/admin-guide/module-signing.html)
+- [Ubuntu — UEFI Secure Boot](https://documentation.ubuntu.com/security/security-features/platform-protections/secure-boot/)
 
 ### SSH
 
-- [Ubuntu Server — OpenSSH Server](https://ubuntu.com/server/docs/how-to/security/openssh-server/)
+- [Ubuntu Server — OpenSSH Server](https://ubuntu.com/os/docs/latest/how-to/security/ssh/openssh-server/)
 
 - [Ubuntu 24.04 LTS — Notas de la versión (OpenSSH)](https://documentation.ubuntu.com/release-notes/24.04/#openssh)
+
+- [systemd — Administración de servicios (systemctl)](https://www.freedesktop.org/software/systemd/man/latest/systemctl.html)
