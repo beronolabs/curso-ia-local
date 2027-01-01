@@ -1,4 +1,4 @@
-# Resolución de problemas: red, SSH y compatibilidad de hardware
+# Resolución de problemas: red, compatibilidad de hardware y SSH
 
 Información adicional de la **Lección 3, parte 1 · Red, SSH, firewall y Tailscale** del curso **Cómo montar tu propio Servidor de IA Local**. Está orientada a Ubuntu Server 24.04 LTS.
 

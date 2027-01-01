@@ -10,7 +10,7 @@ Las guías complementan los vídeos: consulta solo las que necesites.
 |---|---|
 | **Lección 1** · Qué vamos a montar y qué necesitas | Sin guía |
 | **Lección 2** · Instalar Ubuntu Server | [Secure Boot y BitLocker: comprobaciones previas](unidad-1/leccion-2-secure-boot-bitlocker.md) |
-| **Lección 3, parte 1** · Red, SSH, firewall y Tailscale | [Resolución de problemas: red, SSH y compatibilidad de hardware](unidad-1/leccion-3-parte-1-resolucion-de-problemas.md) |
+| **Lección 3, parte 1** · Red, SSH, firewall y Tailscale | [Resolución de problemas: red, compatibilidad de hardware y SSH](unidad-1/leccion-3-parte-1-resolucion-de-problemas.md) |
 | **Lección 3, parte 2** · GPU NVIDIA | [Resolución de problemas: daemon de persistencia y configuración de la GPU NVIDIA](unidad-1/leccion-3-parte-2-resolucion-de-problemas.md) |
 
 ## Antes de empezar
